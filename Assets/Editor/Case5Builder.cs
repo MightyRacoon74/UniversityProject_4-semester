@@ -21,7 +21,7 @@ namespace CoinRunner.Editor
     /// </summary>
     public static class Case5Builder
     {
-        private const string ScenePath = "Assets/Scenes/MainScene.unity";
+        private const string ScenePath = "Assets/Scenes/SampleScene.unity";
         private const string MaterialsFolder = "Assets/Materials";
         private const string AnimationsFolder = "Assets/Animations";
         private const string BuildFolder = "Build/Win64";
@@ -57,13 +57,23 @@ namespace CoinRunner.Editor
         {
             Debug.Log("CASE5: start building scene");
 
-            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            Scene activeScene = SceneManager.GetActiveScene();
+
+            if (activeScene.path != ScenePath)
+            {
+                throw new System.InvalidOperationException(
+                    $"CASE5: active scene must be {ScenePath}, but it is {activeScene.path}");
+            }
+
+            foreach (GameObject root in activeScene.GetRootGameObjects())
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
 
             EnsureFolder("Assets/Scenes");
             EnsureFolder(MaterialsFolder);
             EnsureFolder(AnimationsFolder);
 
-            DeleteIfExists(ScenePath);
             DeleteIfExists($"{MaterialsFolder}/Ground.mat");
             DeleteIfExists($"{MaterialsFolder}/Wall.mat");
             DeleteIfExists($"{MaterialsFolder}/Player.mat");

@@ -2,7 +2,7 @@
 
 Учебный проект по производственной практике (09.03.03 «Прикладная информатика», профиль «Геймдизайн и разработка игр»).
 
-Проект выполнен в Unity **6000.6.8f1** с пакетами URP, Input System и **Cinemachine 6.6.0**. Основная сцена — `Assets/Scenes/MainScene.unity`.
+Проект выполнен в Unity **6000.6.8f1** с пакетами URP, Input System и **Cinemachine 6.6.0**. Основная сцена — `Assets/Scenes/SampleScene.unity`.
 
 ## Что реализовано
 
@@ -25,10 +25,10 @@
 ## Запуск
 
 1. Откройте проект в Unity 6000.6.8f1.
-2. Откройте сцену `Assets/Scenes/MainScene.unity`.
+2. Откройте сцену `Assets/Scenes/SampleScene.unity`.
 3. Нажмите Play.
 
-Сцену, материалы и анимации можно пересобрать скриптом `Assets/Editor/Case5Builder.cs` (методы `BuildScene` и `BuildWindowsPlayer`) через редактор или batch-режим Unity.
+Сцену, материалы и анимации можно пересобрать скриптом `Assets/Editor/Case5Builder.cs` в открытой сцене `SampleScene` (методы `BuildScene` и `BuildWindowsPlayer`) через редактор или MCP. Метод `BuildWindowsPlayer` дополнительно собирает Windows-версию.
 
 ## Скриншоты
 
@@ -50,7 +50,7 @@
 
 | Путь | Назначение |
 |---|---|
-| `Assets/Scenes/MainScene.unity` | основная сцена |
+| `Assets/Scenes/SampleScene.unity` | основная сцена |
 | `Assets/Scripts/CoinRunner/PlayerController.cs` | движение игрока, бег, частицы движения, удар о бочку |
 | `Assets/Scripts/CoinRunner/PlayerHealth.cs` | здоровье и уничтожение игрока |
 | `Assets/Scripts/CoinRunner/Wallet.cs` | кошелёк |
