@@ -4,6 +4,13 @@
 
 Проект выполнен в Unity **6000.6.8f1** с пакетами URP, Input System и **Cinemachine 6.6.0**. Основная сцена — `Assets/Scenes/SampleScene.unity`.
 
+## Готовые сборки
+
+Готовая Windows x64-сборка доступна в разделе
+[Releases](https://github.com/MightyRacoon74/UniversityProject_4-semester/releases/tag/v1.0):
+скачайте ZIP, распакуйте и запустите `CoinRunner.exe`.
+Папку `CoinRunner_Data` нельзя удалять или отделять от exe.
+
 ## Что реализовано
 
 - **Cinemachine:** главная камера с `CinemachineBrain`, объект `VirtualCamera` с `CinemachineCamera`, `CinemachineFollow` и `CinemachineRotationComposer`; камера следит за игроком.
